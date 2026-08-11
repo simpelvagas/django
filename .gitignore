@@ -389,7 +389,8 @@ $RECYCLE.BIN/
 # Windows shortcuts
 *.lnk
 
-### Misc ###
+### Coding Agents ###
 .kilo/
+.gemini/
 
 # End of https://www.toptal.com/developers/gitignore/api/windows,pycharm+all,venv,python,django
