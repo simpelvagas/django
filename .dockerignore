@@ -1,4 +1,3 @@
-config/settings/
 *.pyc
 __pycache__/
 tailwindcss.exe

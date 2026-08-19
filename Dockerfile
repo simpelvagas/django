@@ -35,13 +35,13 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1 \
     PIP_NO_CACHE_DIR=1
 
-    WORKDIR /app
+WORKDIR /app
 
-    COPY --from=base /usr/local/lib/python3.14/site-packages /usr/local/lib/python3.14/site-packages
-    COPY --from=base /usr/local/bin /usr/local/bin
-    COPY --from=build /app /app
+COPY --from=base /usr/local/lib/python3.14/site-packages /usr/local/lib/python3.14/site-packages
+COPY --from=base /usr/local/bin /usr/local/bin
+COPY --from=build /app /app
 
-    USER django
+USER django
 
 EXPOSE 8080
 
