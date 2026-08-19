@@ -1,27 +1,36 @@
-app = "simpel"
-primary_region = "gru"
+# fly.toml app configuration file generated for simpelvagas on 2026-08-19T14:20:10Z
+#
+# See https://fly.io/docs/reference/configuration/ for information about how to use this file.
+#
+
+app = 'simpelvagas'
+primary_region = 'dfw'
 
 [build]
-  dockerfile = "Dockerfile"
-
-[env]
-  DJANGO_SETTINGS_MODULE = "config.settings.prd"
+  dockerfile = 'Dockerfile'
 
 [deploy]
-  release_command = "python manage.py migrate --noinput"
+  release_command = 'python manage.py migrate --noinput'
+
+[env]
+  DJANGO_SETTINGS_MODULE = 'config.settings.prd'
 
 [http_service]
   internal_port = 8080
   force_https = true
+  auto_stop_machines = 'stop'
   auto_start_machines = true
-  auto_stop_machines = true
   min_machines_running = 0
-  max_machines_running = 1
 
   [[http_service.checks]]
-    type = "http"
-    path = "/health/"
-    interval = "15s"
-    timeout = "2s"
-    grace_period = "10s"
-    method = "GET"
+    interval = '15s'
+    timeout = '2s'
+    grace_period = '10s'
+    method = 'GET'
+    path = '/health/'
+
+[[vm]]
+  memory = '1gb'
+  cpu_kind = 'shared'
+  cpus = 1
+  memory_mb = 1024
