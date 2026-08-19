@@ -1,0 +1,158 @@
+{% extends "base.html" %}
+
+{% block page_title %}Simpel — Contratar pode ser mais simples.{% endblock %}
+
+{% block content %}
+<div class="space-y-10">
+
+    <section aria-label="Posição da página">
+        <p class="text-xs font-medium text-(--color-brand) uppercase tracking-wider mb-3">
+            Em construção
+        </p>
+        <h1 class="font-display text-4xl sm:text-5xl font-bold text-(--color-text-primary) mb-4">
+            Contratar pode ser mais simples.
+        </h1>
+        <p class="text-lg text-(--color-text-secondary) max-w-xl">
+            O Simpel está sendo construído para tirar o peso do processo:
+            publicar uma vaga em minutos, encontrar oportunidades sem enviar
+            currículo e acompanhar cada etapa com clareza.
+        </p>
+    </section>
+
+    <section aria-label="Para recrutadores e candidatos" class="grid gap-6 sm:grid-cols-2">
+        <div class="border border-(--color-border) bg-(--color-surface) rounded-lg p-5">
+            <h2 class="font-display text-xl text-(--color-brand) mb-2">
+                Para quem recruta
+            </h2>
+            <p class="text-(--color-text-secondary)">
+                Publique a vaga, receba candidaturas e acompanhe as etapas
+                em um só lugar. Sem configuração, sem planilha.
+            </p>
+        </div>
+        <div class="border border-(--color-border) bg-(--color-surface) rounded-lg p-5">
+            <h2 class="font-display text-xl text-(--color-brand) mb-2">
+                Para quem procura
+            </h2>
+            <p class="text-(--color-text-secondary)">
+                Descubra vagas com informação clara e acompanhe sua
+                candidatura sem ficar no escuro.
+            </p>
+        </div>
+    </section>
+
+    <section aria-labelledby="cta-heading" class="border border-(--color-border) bg-(--color-surface) rounded-xl p-6 sm:p-8 shadow-xs">
+        <h2 id="cta-heading" class="font-display text-2xl text-(--color-text-primary) mb-2">
+            Quer saber quando o Simpel abrir?
+        </h2>
+        <p class="text-(--color-text-secondary) mb-6">
+            Deixe seu nome e e-mail. Avisamos uma única vez, quando estiver no ar.
+        </p>
+
+        <form method="post" novalidate>
+            {% csrf_token %}
+
+            {% if form.non_field_errors %}
+            <div class="mb-4 rounded-md bg-(--color-error-subtle) border border-(--color-error) px-4 py-3 text-sm text-(--color-error)">
+                <ul class="list-disc list-inside">
+                    {% for error in form.non_field_errors %}
+                    <li>{{ error }}</li>
+                    {% endfor %}
+                </ul>
+            </div>
+            {% endif %}
+
+            <div class="grid gap-4">
+                <div>
+                    <label for="id_name" class="block text-sm font-medium text-(--color-text-primary) mb-1">
+                        Nome <span class="text-(--color-error)">*</span>
+                    </label>
+                    {{ form.name }}
+                    {% if form.name.errors %}
+                    <p id="id_name_errors" class="mt-1 text-sm text-(--color-error)" role="alert">
+                        {{ form.name.errors }}
+                    </p>
+                    {% endif %}
+                </div>
+
+                <div>
+                    <label for="id_email" class="block text-sm font-medium text-(--color-text-primary) mb-1">
+                        E-mail <span class="text-(--color-error)">*</span>
+                    </label>
+                    {{ form.email }}
+                    {% if form.email.errors %}
+                    <p id="id_email_errors" class="mt-1 text-sm text-(--color-error)" role="alert">
+                        {{ form.email.errors }}
+                    </p>
+                    {% endif %}
+                </div>
+
+                <div>
+                    <fieldset class="mb-1">
+                        <legend class="block text-sm font-medium text-(--color-text-primary) mb-1">
+                            Você é… <span class="text-(--color-error)">*</span>
+                        </legend>
+                        <div class="flex flex-col gap-2 sm:flex-row sm:gap-4">
+                            {% for value, label in form.lead_type.field.choices %}
+                            {% if value %}
+                            <div class="flex items-center">
+                                <input
+                                    type="radio"
+                                    name="lead_type"
+                                    id="id_lead_type_{{ value }}"
+                                    value="{{ value }}"
+                                    class="h-4 w-4 text-(--color-brand) border-(--color-border) focus:ring-(--color-focus) rounded"
+                                    required
+                                >
+                                <label for="id_lead_type_{{ value }}" class="ml-2 text-sm text-(--color-text-primary)">
+                                    {{ label }}
+                                </label>
+                            </div>
+                            {% endif %}
+                            {% endfor %}
+                        </div>
+                    </fieldset>
+                    {% if form.lead_type.errors %}
+                    <p class="mt-1 text-sm text-(--color-error)" role="alert">
+                        {{ form.lead_type.errors }}
+                    </p>
+                    {% endif %}
+                </div>
+
+                <div>
+                    <div class="flex items-start">
+                        {{ form.consent }}
+                        <label for="id_consent" class="ml-2 block text-sm text-(--color-text-secondary)">
+                            {{ form.consent.label }}
+                        </label>
+                    </div>
+                    {% if form.consent.errors %}
+                    <p class="mt-1 text-sm text-(--color-error)" role="alert">
+                        {{ form.consent.errors }}
+                    </p>
+                    {% endif %}
+                </div>
+            </div>
+
+            <div class="mt-6">
+                <button type="submit" class="w-full sm:w-auto inline-flex justify-center items-center rounded-md border border-transparent bg-(--color-brand) px-6 py-3 text-base font-medium text-white hover:bg-(--color-brand-hover) focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--color-focus)">
+                    Quero ser avisado
+                </button>
+            </div>
+        </form>
+
+        <p class="mt-6 text-xs text-(--color-text-muted)">
+            Usamos seu nome e e-mail apenas para avisar sobre o lançamento.
+            Não compartilhamos com terceiros. Para sair da lista, escreva para
+            <a href="mailto:{{ privacy_contact_email }}" class="text-(--color-brand) hover:underline">
+                {{ privacy_contact_email }}
+            </a>.
+        </p>
+    </section>
+
+    {# Anti-spam decoy. Intentionally hidden from humans and assistive tech. #}
+    <div class="hidden" aria-hidden="true">
+        {{ form.honeypot }}
+    </div>
+
+</div>
+{% endblock %}
