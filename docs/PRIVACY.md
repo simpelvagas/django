@@ -76,6 +76,7 @@ O Simpel pode tratar as seguintes categorias de dados pessoais, de forma minimiz
 5. **Dados técnicos e de segurança:** registros para operação, segurança e prevenção de abuso.
 6. **Cookies e identificadores de sessão:** para manter login e segurança.
 7. **Dados de analytics (opcional):** se habilitado, dados de uso para melhorar o produto.
+8. **Dados de pré-lançamento (Visitantes que se inscrevem na landing page):** nome, e-mail, tipo de lead (candidato ou recrutador) e data/hora do consentimento. Usados apenas para avisar sobre o lançamento do Simpel. O tratamento baseia-se em **consentimento**. O Simpel não compartilha esses dados com terceiros e os reterá até o aviso de lançamento (ou até que o titular solicite a remoção).
 
 O Simpel **não** exige upload de currículo (arquivo) no MVP. O perfil do Candidato é preenchido diretamente na Plataforma.
 
@@ -426,5 +427,6 @@ Esta tabela resume os principais tratamentos, de forma minimizada e alinhada ao 
 | Validação de domínio | Recrutador | Domínio do e-mail e resultado (aprovado/bloqueado) | Prevenção de abuso | Legítimo interesse | Provedores de infraestrutura | Período limitado e proporcional |
 | Vagas publicadas | Recrutador | Conteúdo da vaga, empresa, localização, tipo | Publicação e descoberta | Execução de contrato | Visitantes/Candidatos (informações da vaga) | Conforme ciclo de vida da vaga |
 | Assinatura (status) | Candidato | Status, IDs de transação/assinatura | Liberar/restringir benefícios | Execução de contrato e obrigação legal (quando aplicável) | Mercado Pago (pagamento) | Conforme obrigações e necessidade |
+| Dados de inscrição de pré-lançamento | Visitante | Nome, e-mail, tipo (candidato/recrutador), data/hora do consentimento | Avisar sobre o lançamento do Simpel | Consentimento | Nenhum (exceto provedor de infraestrutura para logs, se houver) | Até o aviso de lançamento ou remoção solicitada pelo titular |
 | Dados técnicos e de segurança | Todos | IP, data/hora, sessão, logs | Segurança e confiabilidade | Legítimo interesse / exercício de direitos | Infraestrutura/hospedagem | Período limitado |
 | Analytics (Clicky) | Visitante/Usuário | Navegação, user agent, IP/cookies (dependendo) | Métricas e melhoria | Consentimento ou legítimo interesse (a definir) | Clicky (se habilitado) | **Desabilitado inicialmente** antes de habilitar |

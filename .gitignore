@@ -392,5 +392,6 @@ $RECYCLE.BIN/
 ### Coding Agents ###
 .kilo/
 .gemini/
+tailwindcss.exe
 
 # End of https://www.toptal.com/developers/gitignore/api/windows,pycharm+all,venv,python,django
